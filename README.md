@@ -72,6 +72,7 @@ MCP は「対話的な調査・検討・構築で、CLI 単体より価値があ
 
 - **MCP 方針と採用対象**: [docs/mcp.md](docs/mcp.md)
 - **CLI 認証設定ガイド**: [docs/cli-setup.md](docs/cli-setup.md)
+- **Claude Code マルチエージェント運用**: [docs/claude-code-multi-agent.md](docs/claude-code-multi-agent.md)
 
 **初期段階での採用予定:**
 - AWS Knowledge MCP（ドキュメント、API リファレンス、ベストプラクティス参照）
@@ -178,7 +179,7 @@ make doctor
 
 ### 5. 常用リポジトリの一括取得 (任意)
 
-`.dotconfig/ghq/repositories.txt` に `<host>/<owner>/<repo>` 形式で常用リポジトリを列挙しておくと、次のコマンドで `~/ghq` 配下に一括取得できる（既存は `ghq get -u` で update のみ）。
+`.dotconfig/ghq/repositories.txt` に `<host>/<owner>/<repo>` 形式で常用リポジトリを列挙しておくと、次のコマンドで `~/ghq` 配下に一括取得できる（既存は `ghq get -u` で update のみ）。Coder workspace では `/workspaces` 配下以外がコンテナ停止時に破棄されるため、`.zshenv` が `CODER=true` を検出して `GHQ_ROOT` を `/workspaces/ghq` に上書きする（明示的に `GHQ_ROOT` を設定済みならそれを尊重）。
 
 ```sh
 make ghq-clone
